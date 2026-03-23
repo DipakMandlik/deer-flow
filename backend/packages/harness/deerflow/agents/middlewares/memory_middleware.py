@@ -40,7 +40,7 @@ def _filter_messages_for_memory(messages: list[Any]) -> list[Any]:
     Returns:
         Filtered list containing only user inputs and final assistant responses.
     """
-    _UPLOAD_BLOCK_RE = re.compile(r"<uploaded_files>[\s\S]*?</uploaded_files>\n*", re.IGNORECASE)
+    upload_block_re = re.compile(r"<uploaded_files>[\s\S]*?</uploaded_files>\n*", re.IGNORECASE)
 
     filtered = []
     skip_next_ai = False
@@ -54,7 +54,7 @@ def _filter_messages_for_memory(messages: list[Any]) -> list[Any]:
             content_str = str(content)
             if "<uploaded_files>" in content_str:
                 # Strip the ephemeral upload block; keep the user's real question.
-                stripped = _UPLOAD_BLOCK_RE.sub("", content_str).strip()
+                stripped = upload_block_re.sub("", content_str).strip()
                 if not stripped:
                     # Nothing left — the entire turn was upload bookkeeping;
                     # skip it and the paired assistant response.

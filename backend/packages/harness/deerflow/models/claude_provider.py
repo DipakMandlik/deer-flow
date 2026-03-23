@@ -66,12 +66,7 @@ class ClaudeChatModel(ChatAnthropic):
         self._validate_retry_config()
 
         # Extract actual key value (SecretStr.str() returns '**********')
-        current_key = ""
-        if self.anthropic_api_key:
-            if hasattr(self.anthropic_api_key, "get_secret_value"):
-                current_key = self.anthropic_api_key.get_secret_value()
-            else:
-                current_key = str(self.anthropic_api_key)
+        current_key = self.anthropic_api_key.get_secret_value() if hasattr(self.anthropic_api_key, "get_secret_value") else str(self.anthropic_api_key)
 
         # Try the explicit Claude Code OAuth handoff sources if no valid key.
         if not current_key or current_key in ("your-anthropic-api-key",):
@@ -254,9 +249,9 @@ class ClaudeChatModel(ChatAnthropic):
         if hasattr(error, "response") and error.response is not None:
             retry_after = error.response.headers.get("Retry-After")
             if retry_after:
-                try:
+                from contextlib import suppress
+
+                with suppress(ValueError, TypeError):
                     total_ms = int(retry_after) * 1000
-                except (ValueError, TypeError):
-                    pass
 
         return total_ms

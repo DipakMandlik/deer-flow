@@ -28,10 +28,7 @@ def _todos_in_messages(messages: list[Any]) -> bool:
 
 def _reminder_in_messages(messages: list[Any]) -> bool:
     """Return True if a todo_reminder HumanMessage is already present in *messages*."""
-    for msg in messages:
-        if isinstance(msg, HumanMessage) and getattr(msg, "name", None) == "todo_reminder":
-            return True
-    return False
+    return any(isinstance(msg, HumanMessage) and getattr(msg, "name", None) == "todo_reminder" for msg in messages)
 
 
 def _format_todos(todos: list[Todo]) -> str:

@@ -159,19 +159,18 @@ class DeerFlowClient:
     @staticmethod
     def _atomic_write_json(path: Path, data: dict) -> None:
         """Write JSON to *path* atomically (temp file + replace)."""
-        fd = tempfile.NamedTemporaryFile(
+        with tempfile.NamedTemporaryFile(
             mode="w",
             dir=path.parent,
             suffix=".tmp",
             delete=False,
-        )
-        try:
+        ) as fd:
             json.dump(data, fd, indent=2)
-            fd.close()
-            Path(fd.name).replace(path)
+            fd_name = fd.name
+        try:
+            Path(fd_name).replace(path)
         except BaseException:
-            fd.close()
-            Path(fd.name).unlink(missing_ok=True)
+            Path(fd_name).unlink(missing_ok=True)
             raise
 
     def _get_runnable_config(self, thread_id: str, **overrides) -> RunnableConfig:
@@ -273,12 +272,7 @@ class DeerFlowClient:
             return content
         if isinstance(content, list):
             if content and all(isinstance(block, str) for block in content):
-                chunk_like = len(content) > 1 and all(
-                    isinstance(block, str)
-                    and len(block) <= 20
-                    and any(ch in block for ch in '{}[]":,')
-                    for block in content
-                )
+                chunk_like = len(content) > 1 and all(isinstance(block, str) and len(block) <= 20 and any(ch in block for ch in '{}[]":,') for block in content)
                 return "".join(content) if chunk_like else "\n".join(content)
 
             pieces: list[str] = []
@@ -830,10 +824,7 @@ class DeerFlowClient:
 
                 if src_path.suffix.lower() in convertible_extensions:
                     try:
-                        if conversion_pool is not None:
-                            md_path = conversion_pool.submit(_convert_in_thread, dest).result()
-                        else:
-                            md_path = asyncio.run(convert_file_to_markdown(dest))
+                        md_path = conversion_pool.submit(_convert_in_thread, dest).result() if conversion_pool is not None else asyncio.run(convert_file_to_markdown(dest))
                     except Exception:
                         logger.warning(
                             "Failed to convert %s to markdown",

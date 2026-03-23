@@ -255,11 +255,7 @@ class SubagentExecutor:
                         # Only add if it's not already in the list (avoid duplicates)
                         # Check by comparing message IDs if available, otherwise compare full dict
                         message_id = message_dict.get("id")
-                        is_duplicate = False
-                        if message_id:
-                            is_duplicate = any(msg.get("id") == message_id for msg in result.ai_messages)
-                        else:
-                            is_duplicate = message_dict in result.ai_messages
+                        is_duplicate = any(msg.get("id") == message_id for msg in result.ai_messages) if message_id else message_dict in result.ai_messages
 
                         if not is_duplicate:
                             result.ai_messages.append(message_dict)
@@ -375,14 +371,15 @@ class SubagentExecutor:
         except Exception as e:
             logger.exception(f"[trace={self.trace_id}] Subagent {self.config.name} execution failed")
             # Create a result with error if we don't have one
-            if result_holder is not None:
-                result = result_holder
-            else:
-                result = SubagentResult(
+            result = (
+                result_holder
+                if result_holder is not None
+                else SubagentResult(
                     task_id=str(uuid.uuid4())[:8],
                     trace_id=self.trace_id,
                     status=SubagentStatus.FAILED,
                 )
+            )
             result.status = SubagentStatus.FAILED
             result.error = str(e)
             result.completed_at = datetime.now()

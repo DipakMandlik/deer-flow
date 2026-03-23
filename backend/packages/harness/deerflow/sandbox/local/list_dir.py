@@ -63,10 +63,7 @@ IGNORE_PATTERNS = [
 
 def _should_ignore(name: str) -> bool:
     """Check if a file/directory name matches any ignore pattern."""
-    for pattern in IGNORE_PATTERNS:
-        if fnmatch.fnmatch(name, pattern):
-            return True
-    return False
+    return any(fnmatch.fnmatch(name, pattern) for pattern in IGNORE_PATTERNS)
 
 
 def list_dir(path: str, max_depth: int = 2) -> list[str]:

@@ -62,10 +62,9 @@ def resolve_variable[T](
         raise ImportError(f"Module {module_path} does not define a {variable_name} attribute/class") from err
 
     # Type validation
-    if expected_type is not None:
-        if not isinstance(variable, expected_type):
-            type_name = expected_type.__name__ if isinstance(expected_type, type) else " or ".join(t.__name__ for t in expected_type)
-            raise ValueError(f"{variable_path} is not an instance of {type_name}, got {type(variable).__name__}")
+    if expected_type is not None and not isinstance(variable, expected_type):
+        type_name = expected_type.__name__ if isinstance(expected_type, type) else " or ".join(t.__name__ for t in expected_type)
+        raise ValueError(f"{variable_path} is not an instance of {type_name}, got {type(variable).__name__}")
 
     return variable
 

@@ -217,13 +217,12 @@ class CodexChatModel(BaseChatModel):
         """Stream SSE from Codex API and collect the final response."""
         completed_response = None
 
-        with httpx.Client(timeout=300) as client:
-            with client.stream("POST", f"{CODEX_BASE_URL}/responses", headers=headers, json=payload) as resp:
-                resp.raise_for_status()
-                for line in resp.iter_lines():
-                    data = self._parse_sse_data_line(line)
-                    if data and data.get("type") == "response.completed":
-                        completed_response = data["response"]
+        with httpx.Client(timeout=300) as client, client.stream("POST", f"{CODEX_BASE_URL}/responses", headers=headers, json=payload) as resp:
+            resp.raise_for_status()
+            for line in resp.iter_lines():
+                data = self._parse_sse_data_line(line)
+                if data and data.get("type") == "response.completed":
+                    completed_response = data["response"]
 
         if not completed_response:
             raise RuntimeError("Codex API stream ended without response.completed event")
@@ -347,7 +346,7 @@ class CodexChatModel(BaseChatModel):
         **kwargs: Any,
     ) -> ChatResult:
         """Generate a response using Codex Responses API."""
-        tools = kwargs.get("tools", None)
+        tools = kwargs.get("tools")
         response = self._call_codex_api(messages, tools=tools)
         return self._parse_response(response)
 
