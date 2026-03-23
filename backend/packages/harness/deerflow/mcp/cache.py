@@ -19,6 +19,7 @@ def _get_config_mtime() -> float | None:
 
     Returns:
         The modification time as a float, or None if the file doesn't exist.
+
     """
     from deerflow.config.extensions_config import ExtensionsConfig
 
@@ -33,6 +34,7 @@ def _is_cache_stale() -> bool:
 
     Returns:
         True if the cache should be invalidated, False otherwise.
+
     """
     global _config_mtime
 
@@ -60,6 +62,7 @@ async def initialize_mcp_tools() -> list[BaseTool]:
 
     Returns:
         List of LangChain tools from all enabled MCP servers.
+
     """
     global _mcp_tools_cache, _cache_initialized, _config_mtime
 
@@ -92,6 +95,7 @@ def get_cached_mcp_tools() -> list[BaseTool]:
 
     Returns:
         List of cached MCP tools.
+
     """
     global _cache_initialized
 

@@ -40,6 +40,7 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             Last AIMessage or None if not found
+
         """
         for msg in reversed(messages):
             if isinstance(msg, AIMessage):
@@ -54,6 +55,7 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             True if message contains view_image tool calls
+
         """
         if not hasattr(message, "tool_calls") or not message.tool_calls:
             return False
@@ -69,6 +71,7 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             True if all tool calls have corresponding ToolMessages
+
         """
         if not hasattr(assistant_msg, "tool_calls") or not assistant_msg.tool_calls:
             return False
@@ -99,6 +102,7 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             List of content blocks (text and images) for the HumanMessage
+
         """
         viewed_images = state.get("viewed_images", {})
         if not viewed_images:
@@ -133,6 +137,7 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             True if we should inject the message
+
         """
         messages = state.get("messages", [])
         if not messages:
@@ -171,6 +176,7 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             State update with additional human message, or None if no update needed
+
         """
         if not self._should_inject_image_message(state):
             return None
@@ -200,6 +206,7 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             State update with additional human message, or None if no update needed
+
         """
         return self._inject_image_message(state)
 
@@ -217,5 +224,6 @@ class ViewImageMiddleware(AgentMiddleware[ViewImageMiddlewareState]):
 
         Returns:
             State update with additional human message, or None if no update needed
+
         """
         return self._inject_image_message(state)

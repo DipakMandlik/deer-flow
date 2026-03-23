@@ -39,6 +39,7 @@ def resolve_variable[T](
     Raises:
         ImportError: If the module path is invalid or the attribute doesn't exist.
         ValueError: If the resolved variable doesn't pass the validation checks.
+
     """
     try:
         module_path, variable_name = variable_path.rsplit(":", 1)
@@ -82,6 +83,7 @@ def resolve_class[T](class_path: str, base_class: type[T] | None = None) -> type
     Raises:
         ImportError: If the module path is invalid or the attribute doesn't exist.
         ValueError: If the resolved object is not a class or not a subclass of base_class.
+
     """
     model_class = resolve_variable(class_path, expected_type=type)
 

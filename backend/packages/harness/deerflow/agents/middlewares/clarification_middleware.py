@@ -40,6 +40,7 @@ class ClarificationMiddleware(AgentMiddleware[ClarificationMiddlewareState]):
 
         Returns:
             True if text contains Chinese characters
+
         """
         return any("\u4e00" <= char <= "\u9fff" for char in text)
 
@@ -51,6 +52,7 @@ class ClarificationMiddleware(AgentMiddleware[ClarificationMiddlewareState]):
 
         Returns:
             Formatted message string
+
         """
         question = args.get("question", "")
         clarification_type = args.get("clarification_type", "missing_info")
@@ -96,6 +98,7 @@ class ClarificationMiddleware(AgentMiddleware[ClarificationMiddlewareState]):
 
         Returns:
             Command that interrupts execution with the formatted clarification message
+
         """
         # Extract clarification arguments
         args = request.tool_call.get("args", {})
@@ -142,6 +145,7 @@ class ClarificationMiddleware(AgentMiddleware[ClarificationMiddlewareState]):
 
         Returns:
             Command that interrupts execution with the formatted clarification message
+
         """
         # Check if this is an ask_clarification tool call
         if request.tool_call.get("name") != "ask_clarification":
@@ -164,6 +168,7 @@ class ClarificationMiddleware(AgentMiddleware[ClarificationMiddlewareState]):
 
         Returns:
             Command that interrupts execution with the formatted clarification message
+
         """
         # Check if this is an ask_clarification tool call
         if request.tool_call.get("name") != "ask_clarification":

@@ -89,6 +89,7 @@ def _resolve_skills_path(path: str) -> str:
 
     Raises:
         FileNotFoundError: If skills directory is not configured or doesn't exist.
+
     """
     skills_container = _get_skills_container_path()
     skills_host = _get_skills_host_path()
@@ -134,6 +135,7 @@ def replace_virtual_path(path: str, thread_data: ThreadDataState | None) -> str:
 
     Returns:
         The path with virtual prefix replaced by actual path.
+
     """
     if thread_data is None:
         return path
@@ -265,6 +267,7 @@ def validate_local_tool_path(path: str, thread_data: ThreadDataState | None, *, 
     Raises:
         SandboxRuntimeError: If thread data is missing.
         PermissionError: If the path is not allowed or contains traversal.
+
     """
     if thread_data is None:
         raise SandboxRuntimeError("Thread data not available for local sandbox")
@@ -365,6 +368,7 @@ def replace_virtual_paths_in_command(command: str, thread_data: ThreadDataState 
 
     Returns:
         The command with all virtual paths replaced.
+
     """
     result = command
 
@@ -425,6 +429,7 @@ def sandbox_from_runtime(runtime: ToolRuntime[ContextT, ThreadState] | None = No
     Raises:
         SandboxRuntimeError: If runtime is not available or sandbox state is missing.
         SandboxNotFoundError: If sandbox with the given ID cannot be found.
+
     """
     if runtime is None:
         raise SandboxRuntimeError("Tool runtime not available")
@@ -461,6 +466,7 @@ def ensure_sandbox_initialized(runtime: ToolRuntime[ContextT, ThreadState] | Non
     Raises:
         SandboxRuntimeError: If runtime is not available or thread_id is missing.
         SandboxNotFoundError: If sandbox acquisition fails.
+
     """
     if runtime is None:
         raise SandboxRuntimeError("Tool runtime not available")
@@ -508,6 +514,7 @@ def ensure_thread_directories_exist(runtime: ToolRuntime[ContextT, ThreadState] 
 
     Args:
         runtime: Tool runtime containing state and context.
+
     """
     if runtime is None:
         return
@@ -540,7 +547,6 @@ def ensure_thread_directories_exist(runtime: ToolRuntime[ContextT, ThreadState] 
 def bash_tool(runtime: ToolRuntime[ContextT, ThreadState], description: str, command: str) -> str:
     """Execute a bash command in a Linux environment.
 
-
     - Use `python` to run Python code.
     - Prefer a thread-local virtual environment in `/mnt/user-data/workspace/.venv`.
     - Use `python -m pip` (inside the virtual environment) to install Python packages.
@@ -548,6 +554,7 @@ def bash_tool(runtime: ToolRuntime[ContextT, ThreadState], description: str, com
     Args:
         description: Explain why you are running this command in short words. ALWAYS PROVIDE THIS PARAMETER FIRST.
         command: The bash command to execute. Always use absolute paths for files and directories.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -574,6 +581,7 @@ def ls_tool(runtime: ToolRuntime[ContextT, ThreadState], description: str, path:
     Args:
         description: Explain why you are listing this directory in short words. ALWAYS PROVIDE THIS PARAMETER FIRST.
         path: The **absolute** path to the directory to list.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -612,6 +620,7 @@ def read_file_tool(
         path: The **absolute** path to the file to read.
         start_line: Optional starting line number (1-indexed, inclusive). Use with end_line to read a specific range.
         end_line: Optional ending line number (1-indexed, inclusive). Use with start_line to read a specific range.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -653,6 +662,7 @@ def write_file_tool(
         description: Explain why you are writing to this file in short words. ALWAYS PROVIDE THIS PARAMETER FIRST.
         path: The **absolute** path to the file to write to. ALWAYS PROVIDE THIS PARAMETER SECOND.
         content: The content to write to the file. ALWAYS PROVIDE THIS PARAMETER THIRD.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -694,6 +704,7 @@ def str_replace_tool(
         old_str: The substring to replace. ALWAYS PROVIDE THIS PARAMETER THIRD.
         new_str: The new substring. ALWAYS PROVIDE THIS PARAMETER FOURTH.
         replace_all: Whether to replace all occurrences of the substring. If False, only the first occurrence will be replaced. Default is False.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)

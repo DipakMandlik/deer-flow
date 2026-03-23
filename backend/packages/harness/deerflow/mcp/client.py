@@ -17,6 +17,7 @@ def build_server_params(server_name: str, config: McpServerConfig) -> dict[str, 
 
     Returns:
         Dictionary of server parameters for langchain-mcp-adapters.
+
     """
     transport_type = config.type or "stdio"
     params: dict[str, Any] = {"transport": transport_type}
@@ -50,6 +51,7 @@ def build_servers_config(extensions_config: ExtensionsConfig) -> dict[str, dict[
 
     Returns:
         Dictionary mapping server names to their parameters.
+
     """
     enabled_servers = extensions_config.get_enabled_mcp_servers()
 

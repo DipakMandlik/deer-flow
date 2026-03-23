@@ -41,6 +41,7 @@ class MemoryUpdateQueue:
             thread_id: The thread ID.
             messages: The conversation messages.
             agent_name: If provided, memory is stored per-agent. If None, uses global memory.
+
         """
         config = get_memory_config()
         if not config.enabled:
@@ -175,6 +176,7 @@ def get_memory_queue() -> MemoryUpdateQueue:
 
     Returns:
         The memory update queue instance.
+
     """
     global _memory_queue
     with _queue_lock:

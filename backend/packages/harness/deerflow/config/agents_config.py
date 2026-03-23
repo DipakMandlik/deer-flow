@@ -36,8 +36,8 @@ def load_agent_config(name: str | None) -> AgentConfig | None:
     Raises:
         FileNotFoundError: If the agent directory or config.yaml does not exist.
         ValueError: If config.yaml cannot be parsed.
-    """
 
+    """
     if name is None:
         return None
 
@@ -80,6 +80,7 @@ def load_agent_soul(agent_name: str | None) -> str | None:
 
     Returns:
         The SOUL.md content as a string, or None if the file does not exist.
+
     """
     agent_dir = get_paths().agent_dir(agent_name) if agent_name else get_paths().base_dir
     soul_path = agent_dir / SOUL_FILENAME
@@ -94,6 +95,7 @@ def list_custom_agents() -> list[AgentConfig]:
 
     Returns:
         List of AgentConfig for each valid agent directory found.
+
     """
     agents_dir = get_paths().agents_dir
 

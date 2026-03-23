@@ -69,6 +69,7 @@ def get_tracing_config() -> TracingConfig:
 
     Returns:
         TracingConfig with current settings.
+
     """
     global _tracing_config
     if _tracing_config is not None:
@@ -88,7 +89,9 @@ def get_tracing_config() -> TracingConfig:
 
 def is_tracing_enabled() -> bool:
     """Check if LangSmith tracing is enabled and configured.
+
     Returns:
         True if tracing is enabled and has an API key.
+
     """
     return get_tracing_config().is_configured

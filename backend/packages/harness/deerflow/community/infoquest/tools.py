@@ -51,8 +51,8 @@ def web_search_tool(query: str) -> str:
 
     Args:
         query: The query to search for.
-    """
 
+    """
     client = _get_infoquest_client()
     return client.web_search(query)
 
@@ -67,6 +67,7 @@ def web_fetch_tool(url: str) -> str:
 
     Args:
         url: The URL to fetch the contents of.
+
     """
     client = _get_infoquest_client()
     result = client.fetch(url)
@@ -90,6 +91,7 @@ def image_search_tool(query: str) -> str:
 
     Args:
         query: The query to search for images.
+
     """
     client = _get_infoquest_client()
     return client.image_search(query)

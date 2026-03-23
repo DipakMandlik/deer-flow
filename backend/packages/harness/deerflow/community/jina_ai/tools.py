@@ -17,6 +17,7 @@ def web_fetch_tool(url: str) -> str:
 
     Args:
         url: The URL to fetch the contents of.
+
     """
     jina_client = JinaClient()
     timeout = 10

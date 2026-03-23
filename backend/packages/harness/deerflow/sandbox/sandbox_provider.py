@@ -14,6 +14,7 @@ class SandboxProvider(ABC):
 
         Returns:
             The ID of the acquired sandbox environment.
+
         """
         pass
 
@@ -23,6 +24,7 @@ class SandboxProvider(ABC):
 
         Args:
             sandbox_id: The ID of the sandbox environment to retain.
+
         """
         pass
 
@@ -32,6 +34,7 @@ class SandboxProvider(ABC):
 
         Args:
             sandbox_id: The ID of the sandbox environment to destroy.
+
         """
         pass
 
@@ -47,6 +50,7 @@ def get_sandbox_provider(**kwargs) -> SandboxProvider:
 
     Returns:
         A sandbox provider instance.
+
     """
     global _default_sandbox_provider
     if _default_sandbox_provider is None:
@@ -91,6 +95,7 @@ def set_sandbox_provider(provider: SandboxProvider) -> None:
 
     Args:
         provider: The SandboxProvider instance to use.
+
     """
     global _default_sandbox_provider
     _default_sandbox_provider = provider

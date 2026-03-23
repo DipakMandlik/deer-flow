@@ -154,6 +154,7 @@ def _count_tokens(text: str, encoding_name: str = "cl100k_base") -> int:
 
     Returns:
         The number of tokens in the text.
+
     """
     if not TIKTOKEN_AVAILABLE:
         # Fallback to character-based estimation if tiktoken is not available
@@ -192,6 +193,7 @@ def format_memory_for_injection(memory_data: dict[str, Any], max_tokens: int = 2
 
     Returns:
         Formatted memory string for system prompt injection.
+
     """
     if not memory_data:
         return ""
@@ -308,6 +310,7 @@ def format_conversation_for_update(messages: list[Any]) -> str:
 
     Returns:
         Formatted conversation string.
+
     """
     lines = []
     for msg in messages:

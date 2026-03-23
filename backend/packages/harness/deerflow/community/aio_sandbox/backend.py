@@ -22,6 +22,7 @@ def wait_for_sandbox_ready(sandbox_url: str, timeout: int = 30) -> bool:
 
     Returns:
         True if sandbox is ready, False otherwise.
+
     """
     start_time = time.time()
     while time.time() - start_time < timeout:
@@ -55,6 +56,7 @@ class SandboxBackend(ABC):
 
         Returns:
             SandboxInfo with connection details.
+
         """
         ...
 
@@ -64,6 +66,7 @@ class SandboxBackend(ABC):
 
         Args:
             info: The sandbox metadata to destroy.
+
         """
         ...
 
@@ -79,6 +82,7 @@ class SandboxBackend(ABC):
 
         Returns:
             True if the sandbox appears to be alive.
+
         """
         ...
 
@@ -94,5 +98,6 @@ class SandboxBackend(ABC):
 
         Returns:
             SandboxInfo if found and healthy, None otherwise.
+
         """
         ...

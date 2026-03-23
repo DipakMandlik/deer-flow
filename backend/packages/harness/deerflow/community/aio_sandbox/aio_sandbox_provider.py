@@ -338,6 +338,7 @@ class AioSandboxProvider(SandboxProvider):
 
         Returns:
             The ID of the acquired sandbox environment.
+
         """
         if thread_id:
             thread_lock = self._get_thread_lock(thread_id)
@@ -444,6 +445,7 @@ class AioSandboxProvider(SandboxProvider):
 
         Returns:
             The evicted sandbox_id, or None if warm pool is empty.
+
         """
         with self._lock:
             if not self._warm_pool:
@@ -471,6 +473,7 @@ class AioSandboxProvider(SandboxProvider):
 
         Raises:
             RuntimeError: If sandbox creation or readiness check fails.
+
         """
         extra_mounts = self._get_extra_mounts(thread_id)
 
@@ -515,6 +518,7 @@ class AioSandboxProvider(SandboxProvider):
 
         Returns:
             The sandbox instance if found, None otherwise.
+
         """
         with self._lock:
             sandbox = self._sandboxes.get(sandbox_id)
@@ -531,6 +535,7 @@ class AioSandboxProvider(SandboxProvider):
 
         Args:
             sandbox_id: The ID of the sandbox to release.
+
         """
         info = None
         thread_ids_to_remove: list[str] = []
@@ -556,6 +561,7 @@ class AioSandboxProvider(SandboxProvider):
 
         Args:
             sandbox_id: The ID of the sandbox to destroy.
+
         """
         info = None
         thread_ids_to_remove: list[str] = []

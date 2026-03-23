@@ -38,6 +38,7 @@ class SubagentsAppConfig(BaseModel):
 
         Returns:
             The timeout in seconds, using per-agent override if set, otherwise global default.
+
         """
         override = self.agents.get(agent_name)
         if override is not None and override.timeout_seconds is not None:

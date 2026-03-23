@@ -58,6 +58,7 @@ class StreamEvent:
     Attributes:
         type: Event type.
         data: Event payload. Contents vary by type.
+
     """
 
     type: str
@@ -96,6 +97,7 @@ class DeerFlowClient:
         # Configuration queries
         print(client.list_models())
         print(client.list_skills())
+
     """
 
     def __init__(
@@ -123,6 +125,7 @@ class DeerFlowClient:
             subagent_enabled: Enable subagent delegation.
             plan_mode: Enable TodoList middleware for plan mode.
             agent_name: Name of the agent to use.
+
         """
         if config_path is not None:
             reload_app_config(config_path)
@@ -331,6 +334,7 @@ class DeerFlowClient:
             - type="messages-tuple"  data={"type": "ai", "content": "", "id": str, "tool_calls": [...]}
             - type="messages-tuple"  data={"type": "tool", "content": str, "name": str, "tool_call_id": str, "id": str}
             - type="end"             data={"usage": {"input_tokens": int, "output_tokens": int, "total_tokens": int}}
+
         """
         if thread_id is None:
             thread_id = str(uuid.uuid4())
@@ -425,6 +429,7 @@ class DeerFlowClient:
 
         Returns:
             The last AI message text, or empty string if no response.
+
         """
         last_text = ""
         for event in self.stream(message, thread_id=thread_id, **kwargs):
@@ -444,6 +449,7 @@ class DeerFlowClient:
         Returns:
             Dict with "models" key containing list of model info dicts,
             matching the Gateway API ``ModelsListResponse`` schema.
+
         """
         return {
             "models": [
@@ -468,6 +474,7 @@ class DeerFlowClient:
         Returns:
             Dict with "skills" key containing list of skill info dicts,
             matching the Gateway API ``SkillsListResponse`` schema.
+
         """
         from deerflow.skills.loader import load_skills
 
@@ -489,6 +496,7 @@ class DeerFlowClient:
 
         Returns:
             Memory data dict (see src/agents/memory/updater.py for structure).
+
         """
         from deerflow.agents.memory.updater import get_memory_data
 
@@ -503,6 +511,7 @@ class DeerFlowClient:
         Returns:
             Model info dict matching the Gateway API ``ModelResponse``
             schema, or None if not found.
+
         """
         model = self._app_config.get_model_config(name)
         if model is None:
@@ -526,6 +535,7 @@ class DeerFlowClient:
         Returns:
             Dict with "mcp_servers" key mapping server name to config,
             matching the Gateway API ``McpConfigResponse`` schema.
+
         """
         config = get_extensions_config()
         return {"mcp_servers": {name: server.model_dump() for name, server in config.mcp_servers.items()}}
@@ -545,6 +555,7 @@ class DeerFlowClient:
 
         Raises:
             OSError: If the config file cannot be written.
+
         """
         config_path = ExtensionsConfig.resolve_config_path()
         if config_path is None:
@@ -575,6 +586,7 @@ class DeerFlowClient:
 
         Returns:
             Skill info dict, or None if not found.
+
         """
         from deerflow.skills.loader import load_skills
 
@@ -602,6 +614,7 @@ class DeerFlowClient:
         Raises:
             ValueError: If the skill is not found.
             OSError: If the config file cannot be written.
+
         """
         from deerflow.skills.loader import load_skills
 
@@ -650,6 +663,7 @@ class DeerFlowClient:
         Raises:
             FileNotFoundError: If the file does not exist.
             ValueError: If the file is invalid.
+
         """
         from deerflow.skills.loader import get_skills_root_path
         from deerflow.skills.validation import _validate_skill_frontmatter
@@ -711,6 +725,7 @@ class DeerFlowClient:
 
         Returns:
             The reloaded memory data dict.
+
         """
         from deerflow.agents.memory.updater import reload_memory_data
 
@@ -721,6 +736,7 @@ class DeerFlowClient:
 
         Returns:
             Memory config dict.
+
         """
         from deerflow.config.memory_config import get_memory_config
 
@@ -740,6 +756,7 @@ class DeerFlowClient:
 
         Returns:
             Dict with "config" and "data" keys.
+
         """
         return {
             "config": self.get_memory_config(),
@@ -773,6 +790,7 @@ class DeerFlowClient:
         Raises:
             FileNotFoundError: If any file does not exist.
             ValueError: If any supplied path exists but is not a regular file.
+
         """
         from deerflow.utils.file_conversion import CONVERTIBLE_EXTENSIONS, convert_file_to_markdown
 
@@ -858,6 +876,7 @@ class DeerFlowClient:
         Returns:
             Dict with "files" and "count" keys, matching the Gateway API
             ``list_uploaded_files`` response.
+
         """
         uploads_dir = self._get_uploads_dir(thread_id)
         if not uploads_dir.exists():
@@ -897,6 +916,7 @@ class DeerFlowClient:
         Raises:
             FileNotFoundError: If the file does not exist.
             PermissionError: If path traversal is detected.
+
         """
         uploads_dir = self._get_uploads_dir(thread_id)
         file_path = (uploads_dir / filename).resolve()
@@ -929,6 +949,7 @@ class DeerFlowClient:
         Raises:
             FileNotFoundError: If the artifact does not exist.
             ValueError: If the path is invalid.
+
         """
         virtual_prefix = "mnt/user-data"
         clean_path = path.lstrip("/")

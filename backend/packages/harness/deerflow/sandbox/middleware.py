@@ -38,6 +38,7 @@ class SandboxMiddleware(AgentMiddleware[SandboxMiddlewareState]):
             lazy_init: If True, defer sandbox acquisition until first tool call.
                       If False, acquire sandbox eagerly in before_agent().
                       Default is True for optimal performance.
+
         """
         super().__init__()
         self._lazy_init = lazy_init

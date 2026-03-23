@@ -78,6 +78,7 @@ class AppConfig(BaseModel):
 
         Returns:
             AppConfig: The loaded config.
+
         """
         resolved_path = cls.resolve_config_path(config_path)
         with open(resolved_path, encoding="utf-8") as f:
@@ -180,6 +181,7 @@ class AppConfig(BaseModel):
 
         Returns:
             The config with environment variables resolved.
+
         """
         if isinstance(config, str):
             if config.startswith("$"):
@@ -202,6 +204,7 @@ class AppConfig(BaseModel):
 
         Returns:
             The model config if found, otherwise None.
+
         """
         return next((model for model in self.models if model.name == name), None)
 
@@ -213,6 +216,7 @@ class AppConfig(BaseModel):
 
         Returns:
             The tool config if found, otherwise None.
+
         """
         return next((tool for tool in self.tools if tool.name == name), None)
 
@@ -224,6 +228,7 @@ class AppConfig(BaseModel):
 
         Returns:
             The tool group config if found, otherwise None.
+
         """
         return next((group for group in self.tool_groups if group.name == name), None)
 
@@ -303,6 +308,7 @@ def reload_app_config(config_path: str | None = None) -> AppConfig:
 
     Returns:
         The newly loaded AppConfig instance.
+
     """
     return _load_and_cache_app_config(config_path)
 
@@ -328,6 +334,7 @@ def set_app_config(config: AppConfig) -> None:
 
     Args:
         config: The AppConfig instance to use.
+
     """
     global _app_config, _app_config_path, _app_config_mtime, _app_config_is_custom
     _app_config = config

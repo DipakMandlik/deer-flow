@@ -85,6 +85,7 @@ class LoopDetectionMiddleware(AgentMiddleware[AgentState]):
             Default: 20.
         max_tracked_threads: Maximum number of threads to track before
             evicting the least recently used. Default: 100.
+
     """
 
     def __init__(
@@ -126,6 +127,7 @@ class LoopDetectionMiddleware(AgentMiddleware[AgentState]):
 
         Returns:
             (warning_message_or_none, should_hard_stop)
+
         """
         messages = state.get("messages", [])
         if not messages:

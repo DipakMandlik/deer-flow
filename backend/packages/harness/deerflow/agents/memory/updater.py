@@ -28,6 +28,7 @@ def _get_memory_file_path(agent_name: str | None = None) -> Path:
 
     Returns:
         Path to the memory file.
+
     """
     if agent_name is not None:
         return get_paths().agent_memory_file(agent_name)
@@ -75,6 +76,7 @@ def get_memory_data(agent_name: str | None = None) -> dict[str, Any]:
 
     Returns:
         The memory data dictionary.
+
     """
     file_path = _get_memory_file_path(agent_name)
 
@@ -103,6 +105,7 @@ def reload_memory_data(agent_name: str | None = None) -> dict[str, Any]:
 
     Returns:
         The reloaded memory data dictionary.
+
     """
     file_path = _get_memory_file_path(agent_name)
     memory_data = _load_memory_from_file(agent_name)
@@ -161,6 +164,7 @@ def _load_memory_from_file(agent_name: str | None = None) -> dict[str, Any]:
 
     Returns:
         The memory data dictionary.
+
     """
     file_path = _get_memory_file_path(agent_name)
 
@@ -231,6 +235,7 @@ def _save_memory_to_file(memory_data: dict[str, Any], agent_name: str | None = N
 
     Returns:
         True if successful, False otherwise.
+
     """
     file_path = _get_memory_file_path(agent_name)
 
@@ -272,6 +277,7 @@ class MemoryUpdater:
 
         Args:
             model_name: Optional model name to use. If None, uses config or default.
+
         """
         self._model_name = model_name
 
@@ -291,6 +297,7 @@ class MemoryUpdater:
 
         Returns:
             True if update was successful, False otherwise.
+
         """
         config = get_memory_config()
         if not config.enabled:
@@ -362,6 +369,7 @@ class MemoryUpdater:
 
         Returns:
             Updated memory data.
+
         """
         config = get_memory_config()
         now = datetime.now(UTC).isoformat() + "Z"
@@ -437,6 +445,7 @@ def update_memory_from_conversation(messages: list[Any], thread_id: str | None =
 
     Returns:
         True if successful, False otherwise.
+
     """
     updater = MemoryUpdater()
     return updater.update_memory(messages, thread_id, agent_name)

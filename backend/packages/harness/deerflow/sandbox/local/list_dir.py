@@ -67,8 +67,7 @@ def _should_ignore(name: str) -> bool:
 
 
 def list_dir(path: str, max_depth: int = 2) -> list[str]:
-    """
-    List files and directories up to max_depth levels deep.
+    """List files and directories up to max_depth levels deep.
 
     Args:
         path: The root directory path to list.
@@ -78,6 +77,7 @@ def list_dir(path: str, max_depth: int = 2) -> list[str]:
     Returns:
         A list of absolute paths for files and directories,
         excluding items matching IGNORE_PATTERNS.
+
     """
     result: list[str] = []
     root_path = Path(path).resolve()

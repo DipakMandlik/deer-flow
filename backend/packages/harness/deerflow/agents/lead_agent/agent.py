@@ -77,6 +77,7 @@ def _create_todo_list_middleware(is_plan_mode: bool) -> TodoMiddleware | None:
 
     Returns:
         TodoMiddleware instance if plan mode is enabled, None otherwise.
+
     """
     if not is_plan_mode:
         return None
@@ -203,6 +204,7 @@ def _build_middlewares(config: RunnableConfig, model_name: str | None, agent_nam
 
     Returns:
         List of middleware instances.
+
     """
     middlewares = build_lead_runtime_middlewares(lazy_init=True)
 

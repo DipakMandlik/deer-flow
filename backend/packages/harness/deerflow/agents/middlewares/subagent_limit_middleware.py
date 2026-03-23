@@ -31,6 +31,7 @@ class SubagentLimitMiddleware(AgentMiddleware[AgentState]):
     Args:
         max_concurrent: Maximum number of concurrent subagent calls allowed.
             Defaults to MAX_CONCURRENT_SUBAGENTS (3). Clamped to [2, 4].
+
     """
 
     def __init__(self, max_concurrent: int = MAX_CONCURRENT_SUBAGENTS):

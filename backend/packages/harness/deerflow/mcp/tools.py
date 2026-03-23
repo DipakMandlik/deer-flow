@@ -16,6 +16,7 @@ async def get_mcp_tools() -> list[BaseTool]:
 
     Returns:
         List of LangChain tools from all enabled MCP servers.
+
     """
     try:
         from langchain_mcp_adapters.client import MultiServerMCPClient

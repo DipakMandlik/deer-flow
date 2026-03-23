@@ -82,6 +82,7 @@ class ExtensionsConfig(BaseModel):
 
         Returns:
             Path to the extensions config file if found, otherwise None.
+
         """
         if config_path:
             path = Path(config_path)
@@ -127,6 +128,7 @@ class ExtensionsConfig(BaseModel):
 
         Returns:
             ExtensionsConfig: The loaded config, or empty config if file not found.
+
         """
         resolved_path = cls.resolve_config_path(config_path)
         if resolved_path is None:
@@ -154,6 +156,7 @@ class ExtensionsConfig(BaseModel):
 
         Returns:
             The config with environment variables resolved.
+
         """
         for key, value in config.items():
             if isinstance(value, str):
@@ -179,6 +182,7 @@ class ExtensionsConfig(BaseModel):
 
         Returns:
             Dictionary of enabled MCP servers.
+
         """
         return {name: config for name, config in self.mcp_servers.items() if config.enabled}
 
@@ -191,6 +195,7 @@ class ExtensionsConfig(BaseModel):
 
         Returns:
             True if enabled, False otherwise
+
         """
         skill_config = self.skills.get(skill_name)
         if skill_config is None:
@@ -210,6 +215,7 @@ def get_extensions_config() -> ExtensionsConfig:
 
     Returns:
         The cached ExtensionsConfig instance.
+
     """
     global _extensions_config
     if _extensions_config is None:
@@ -229,6 +235,7 @@ def reload_extensions_config(config_path: str | None = None) -> ExtensionsConfig
 
     Returns:
         The newly loaded ExtensionsConfig instance.
+
     """
     global _extensions_config
     _extensions_config = ExtensionsConfig.from_file(config_path)
@@ -253,6 +260,7 @@ def set_extensions_config(config: ExtensionsConfig) -> None:
 
     Args:
         config: The ExtensionsConfig instance to use.
+
     """
     global _extensions_config
     _extensions_config = config

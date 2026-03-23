@@ -46,6 +46,7 @@ class SubagentResult:
         started_at: When execution started.
         completed_at: When execution completed.
         ai_messages: List of complete AI messages (as dicts) generated during execution.
+
     """
 
     task_id: str
@@ -89,6 +90,7 @@ def _filter_tools(
 
     Returns:
         Filtered list of tools.
+
     """
     filtered = all_tools
 
@@ -114,6 +116,7 @@ def _get_model_name(config: SubagentConfig, parent_model: str | None) -> str | N
 
     Returns:
         Model name to use, or None to use default.
+
     """
     if config.model == "inherit":
         return parent_model
@@ -143,6 +146,7 @@ class SubagentExecutor:
             thread_data: Thread data from parent agent.
             thread_id: Thread ID for sandbox operations.
             trace_id: Trace ID from parent for distributed tracing.
+
         """
         self.config = config
         self.parent_model = parent_model
@@ -187,6 +191,7 @@ class SubagentExecutor:
 
         Returns:
             Initial state dictionary.
+
         """
         state: dict[str, Any] = {
             "messages": [HumanMessage(content=task)],
@@ -209,6 +214,7 @@ class SubagentExecutor:
 
         Returns:
             SubagentResult with the execution result.
+
         """
         if result_holder is not None:
             # Use the provided result holder (for async execution with real-time updates)
@@ -356,6 +362,7 @@ class SubagentExecutor:
 
         Returns:
             SubagentResult with the execution result.
+
         """
         # Run the async execution in a new event loop
         # This is necessary because:
@@ -394,6 +401,7 @@ class SubagentExecutor:
 
         Returns:
             Task ID that can be used to check status later.
+
         """
         # Use provided task_id or generate a new one
         if task_id is None:
@@ -461,6 +469,7 @@ def get_background_task_result(task_id: str) -> SubagentResult | None:
 
     Returns:
         SubagentResult if found, None otherwise.
+
     """
     with _background_tasks_lock:
         return _background_tasks.get(task_id)
@@ -471,6 +480,7 @@ def list_background_tasks() -> list[SubagentResult]:
 
     Returns:
         List of all SubagentResult instances.
+
     """
     with _background_tasks_lock:
         return list(_background_tasks.values())
@@ -487,6 +497,7 @@ def cleanup_background_task(task_id: str) -> None:
 
     Args:
         task_id: The task ID to remove.
+
     """
     with _background_tasks_lock:
         result = _background_tasks.get(task_id)

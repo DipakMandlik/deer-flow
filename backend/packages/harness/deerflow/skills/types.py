@@ -22,14 +22,14 @@ class Skill:
         return "" if path == "." else path
 
     def get_container_path(self, container_base_path: str = "/mnt/skills") -> str:
-        """
-        Get the full path to this skill in the container.
+        """Get the full path to this skill in the container.
 
         Args:
             container_base_path: Base path where skills are mounted in the container
 
         Returns:
             Full container path to the skill directory
+
         """
         category_base = f"{container_base_path}/{self.category}"
         skill_path = self.skill_path
@@ -38,14 +38,14 @@ class Skill:
         return category_base
 
     def get_container_file_path(self, container_base_path: str = "/mnt/skills") -> str:
-        """
-        Get the full path to this skill's main file (SKILL.md) in the container.
+        """Get the full path to this skill's main file (SKILL.md) in the container.
 
         Args:
             container_base_path: Base path where skills are mounted in the container
 
         Returns:
             Full container path to the skill's SKILL.md file
+
         """
         return f"{self.get_container_path(container_base_path)}/SKILL.md"
 

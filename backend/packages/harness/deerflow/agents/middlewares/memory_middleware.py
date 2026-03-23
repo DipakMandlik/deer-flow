@@ -39,6 +39,7 @@ def _filter_messages_for_memory(messages: list[Any]) -> list[Any]:
 
     Returns:
         Filtered list containing only user inputs and final assistant responses.
+
     """
     upload_block_re = re.compile(r"<uploaded_files>[\s\S]*?</uploaded_files>\n*", re.IGNORECASE)
 
@@ -100,6 +101,7 @@ class MemoryMiddleware(AgentMiddleware[MemoryMiddlewareState]):
 
         Args:
             agent_name: If provided, memory is stored per-agent. If None, uses global memory.
+
         """
         super().__init__()
         self._agent_name = agent_name
@@ -114,6 +116,7 @@ class MemoryMiddleware(AgentMiddleware[MemoryMiddlewareState]):
 
         Returns:
             None (no state changes needed from this middleware).
+
         """
         config = get_memory_config()
         if not config.enabled:

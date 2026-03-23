@@ -29,6 +29,7 @@ async def convert_file_to_markdown(file_path: Path) -> Path | None:
 
     Returns:
         Path to the markdown file if conversion was successful, None otherwise.
+
     """
     try:
         from markitdown import MarkItDown

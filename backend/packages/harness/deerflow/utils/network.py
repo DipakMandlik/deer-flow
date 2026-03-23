@@ -40,6 +40,7 @@ class PortAllocator:
 
         Returns:
             True if the port is available, False otherwise.
+
         """
         if port in self._reserved_ports:
             return False
@@ -70,6 +71,7 @@ class PortAllocator:
 
         Raises:
             RuntimeError: If no available port is found in the specified range.
+
         """
         with self._lock:
             for port in range(start_port, start_port + max_range):
@@ -84,6 +86,7 @@ class PortAllocator:
 
         Args:
             port: The port number to release.
+
         """
         with self._lock:
             self._reserved_ports.discard(port)
@@ -98,6 +101,7 @@ class PortAllocator:
 
         Yields:
             An available port number.
+
         """
         port = self.allocate(start_port, max_range)
         try:
@@ -126,6 +130,7 @@ def get_free_port(start_port: int = 8080, max_range: int = 100) -> int:
 
     Raises:
         RuntimeError: If no available port is found in the specified range.
+
     """
     return _global_port_allocator.allocate(start_port, max_range)
 
@@ -135,5 +140,6 @@ def release_port(port: int) -> None:
 
     Args:
         port: The port number to release.
+
     """
     _global_port_allocator.release(port)

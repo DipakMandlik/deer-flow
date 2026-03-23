@@ -1,3 +1,8 @@
+"""DeerFlow agents module.
+
+Provides lead agent, thread state, and checkpointer functionality.
+"""
+
 from .checkpointer import get_checkpointer, make_checkpointer, reset_checkpointer
 from .lead_agent import make_lead_agent
 from .thread_state import SandboxState, ThreadState
