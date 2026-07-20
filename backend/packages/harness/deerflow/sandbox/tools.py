@@ -89,6 +89,7 @@ def _resolve_skills_path(path: str) -> str:
 
     Raises:
         FileNotFoundError: If skills directory is not configured or doesn't exist.
+
     """
     skills_container = _get_skills_container_path()
     skills_host = _get_skills_host_path()
@@ -98,7 +99,7 @@ def _resolve_skills_path(path: str) -> str:
     if path == skills_container:
         return skills_host
 
-    relative = path[len(skills_container):].lstrip("/")
+    relative = path[len(skills_container) :].lstrip("/")
     return str(Path(skills_host) / relative) if relative else skills_host
 
 
@@ -134,6 +135,7 @@ def replace_virtual_path(path: str, thread_data: ThreadDataState | None) -> str:
 
     Returns:
         The path with virtual prefix replaced by actual path.
+
     """
     if thread_data is None:
         return path
@@ -204,7 +206,7 @@ def mask_local_paths_in_output(output: str, thread_data: ThreadDataState | None)
                 matched_path = match.group(0)
                 if matched_path == _base:
                     return skills_container
-                relative = matched_path[len(_base):].lstrip("/\\")
+                relative = matched_path[len(_base) :].lstrip("/\\")
                 return f"{skills_container}/{relative}" if relative else skills_container
 
             result = pattern.sub(replace_skills, result)
@@ -228,7 +230,7 @@ def mask_local_paths_in_output(output: str, thread_data: ThreadDataState | None)
                 matched_path = match.group(0)
                 if matched_path == _base:
                     return _virtual
-                relative = matched_path[len(_base):].lstrip("/\\")
+                relative = matched_path[len(_base) :].lstrip("/\\")
                 return f"{_virtual}/{relative}" if relative else _virtual
 
             result = pattern.sub(replace_match, result)
@@ -265,6 +267,7 @@ def validate_local_tool_path(path: str, thread_data: ThreadDataState | None, *, 
     Raises:
         SandboxRuntimeError: If thread data is missing.
         PermissionError: If the path is not allowed or contains traversal.
+
     """
     if thread_data is None:
         raise SandboxRuntimeError("Thread data not available for local sandbox")
@@ -346,10 +349,7 @@ def validate_local_bash_command_paths(command: str, thread_data: ThreadDataState
             _reject_path_traversal(absolute_path)
             continue
 
-        if any(
-            absolute_path == prefix.rstrip("/") or absolute_path.startswith(prefix)
-            for prefix in _LOCAL_BASH_SYSTEM_PATH_PREFIXES
-        ):
+        if any(absolute_path == prefix.rstrip("/") or absolute_path.startswith(prefix) for prefix in _LOCAL_BASH_SYSTEM_PATH_PREFIXES):
             continue
 
         unsafe_paths.append(absolute_path)
@@ -368,6 +368,7 @@ def replace_virtual_paths_in_command(command: str, thread_data: ThreadDataState 
 
     Returns:
         The command with all virtual paths replaced.
+
     """
     result = command
 
@@ -428,6 +429,7 @@ def sandbox_from_runtime(runtime: ToolRuntime[ContextT, ThreadState] | None = No
     Raises:
         SandboxRuntimeError: If runtime is not available or sandbox state is missing.
         SandboxNotFoundError: If sandbox with the given ID cannot be found.
+
     """
     if runtime is None:
         raise SandboxRuntimeError("Tool runtime not available")
@@ -464,6 +466,7 @@ def ensure_sandbox_initialized(runtime: ToolRuntime[ContextT, ThreadState] | Non
     Raises:
         SandboxRuntimeError: If runtime is not available or thread_id is missing.
         SandboxNotFoundError: If sandbox acquisition fails.
+
     """
     if runtime is None:
         raise SandboxRuntimeError("Tool runtime not available")
@@ -511,6 +514,7 @@ def ensure_thread_directories_exist(runtime: ToolRuntime[ContextT, ThreadState] 
 
     Args:
         runtime: Tool runtime containing state and context.
+
     """
     if runtime is None:
         return
@@ -543,7 +547,6 @@ def ensure_thread_directories_exist(runtime: ToolRuntime[ContextT, ThreadState] 
 def bash_tool(runtime: ToolRuntime[ContextT, ThreadState], description: str, command: str) -> str:
     """Execute a bash command in a Linux environment.
 
-
     - Use `python` to run Python code.
     - Prefer a thread-local virtual environment in `/mnt/user-data/workspace/.venv`.
     - Use `python -m pip` (inside the virtual environment) to install Python packages.
@@ -551,6 +554,7 @@ def bash_tool(runtime: ToolRuntime[ContextT, ThreadState], description: str, com
     Args:
         description: Explain why you are running this command in short words. ALWAYS PROVIDE THIS PARAMETER FIRST.
         command: The bash command to execute. Always use absolute paths for files and directories.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -577,6 +581,7 @@ def ls_tool(runtime: ToolRuntime[ContextT, ThreadState], description: str, path:
     Args:
         description: Explain why you are listing this directory in short words. ALWAYS PROVIDE THIS PARAMETER FIRST.
         path: The **absolute** path to the directory to list.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -585,10 +590,7 @@ def ls_tool(runtime: ToolRuntime[ContextT, ThreadState], description: str, path:
         if is_local_sandbox(runtime):
             thread_data = get_thread_data(runtime)
             validate_local_tool_path(path, thread_data, read_only=True)
-            if _is_skills_path(path):
-                path = _resolve_skills_path(path)
-            else:
-                path = _resolve_and_validate_user_data_path(path, thread_data)
+            path = _resolve_skills_path(path) if _is_skills_path(path) else _resolve_and_validate_user_data_path(path, thread_data)
         children = sandbox.list_dir(path)
         if not children:
             return "(empty)"
@@ -618,6 +620,7 @@ def read_file_tool(
         path: The **absolute** path to the file to read.
         start_line: Optional starting line number (1-indexed, inclusive). Use with end_line to read a specific range.
         end_line: Optional ending line number (1-indexed, inclusive). Use with start_line to read a specific range.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -626,10 +629,7 @@ def read_file_tool(
         if is_local_sandbox(runtime):
             thread_data = get_thread_data(runtime)
             validate_local_tool_path(path, thread_data, read_only=True)
-            if _is_skills_path(path):
-                path = _resolve_skills_path(path)
-            else:
-                path = _resolve_and_validate_user_data_path(path, thread_data)
+            path = _resolve_skills_path(path) if _is_skills_path(path) else _resolve_and_validate_user_data_path(path, thread_data)
         content = sandbox.read_file(path)
         if not content:
             return "(empty)"
@@ -662,6 +662,7 @@ def write_file_tool(
         description: Explain why you are writing to this file in short words. ALWAYS PROVIDE THIS PARAMETER FIRST.
         path: The **absolute** path to the file to write to. ALWAYS PROVIDE THIS PARAMETER SECOND.
         content: The content to write to the file. ALWAYS PROVIDE THIS PARAMETER THIRD.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -703,6 +704,7 @@ def str_replace_tool(
         old_str: The substring to replace. ALWAYS PROVIDE THIS PARAMETER THIRD.
         new_str: The new substring. ALWAYS PROVIDE THIS PARAMETER FOURTH.
         replace_all: Whether to replace all occurrences of the substring. If False, only the first occurrence will be replaced. Default is False.
+
     """
     try:
         sandbox = ensure_sandbox_initialized(runtime)
@@ -717,10 +719,7 @@ def str_replace_tool(
             return "OK"
         if old_str not in content:
             return f"Error: String to replace not found in file: {requested_path}"
-        if replace_all:
-            content = content.replace(old_str, new_str)
-        else:
-            content = content.replace(old_str, new_str, 1)
+        content = content.replace(old_str, new_str) if replace_all else content.replace(old_str, new_str, 1)
         sandbox.write_file(path, content)
         return "OK"
     except SandboxError as e:

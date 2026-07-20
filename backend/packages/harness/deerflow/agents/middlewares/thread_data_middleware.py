@@ -38,6 +38,7 @@ class ThreadDataMiddleware(AgentMiddleware[ThreadDataMiddlewareState]):
             lazy_init: If True, defer directory creation until needed.
                       If False, create directories eagerly in before_agent().
                       Default is True for optimal performance.
+
         """
         super().__init__()
         self._paths = Paths(base_dir) if base_dir else get_paths()
@@ -51,6 +52,7 @@ class ThreadDataMiddleware(AgentMiddleware[ThreadDataMiddlewareState]):
 
         Returns:
             Dictionary with workspace_path, uploads_path, and outputs_path.
+
         """
         return {
             "workspace_path": str(self._paths.sandbox_work_dir(thread_id)),
@@ -66,6 +68,7 @@ class ThreadDataMiddleware(AgentMiddleware[ThreadDataMiddlewareState]):
 
         Returns:
             Dictionary with the created directory paths.
+
         """
         self._paths.ensure_thread_dirs(thread_id)
         return self._get_thread_paths(thread_id)

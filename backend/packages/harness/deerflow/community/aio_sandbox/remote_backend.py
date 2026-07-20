@@ -46,6 +46,7 @@ class RemoteSandboxBackend(SandboxBackend):
         Args:
             provisioner_url: URL of the provisioner service
                              (e.g., ``http://provisioner:8002``).
+
         """
         self._provisioner_url = provisioner_url.rstrip("/")
 

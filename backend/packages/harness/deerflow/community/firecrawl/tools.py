@@ -20,6 +20,7 @@ def web_search_tool(query: str) -> str:
 
     Args:
         query: The query to search for.
+
     """
     try:
         config = get_app_config().get_tool_config("web_search")
@@ -56,6 +57,7 @@ def web_fetch_tool(url: str) -> str:
 
     Args:
         url: The URL to fetch the contents of.
+
     """
     try:
         client = _get_firecrawl_client()

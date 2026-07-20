@@ -39,6 +39,7 @@ def resolve_variable[T](
     Raises:
         ImportError: If the module path is invalid or the attribute doesn't exist.
         ValueError: If the resolved variable doesn't pass the validation checks.
+
     """
     try:
         module_path, variable_name = variable_path.rsplit(":", 1)
@@ -62,10 +63,9 @@ def resolve_variable[T](
         raise ImportError(f"Module {module_path} does not define a {variable_name} attribute/class") from err
 
     # Type validation
-    if expected_type is not None:
-        if not isinstance(variable, expected_type):
-            type_name = expected_type.__name__ if isinstance(expected_type, type) else " or ".join(t.__name__ for t in expected_type)
-            raise ValueError(f"{variable_path} is not an instance of {type_name}, got {type(variable).__name__}")
+    if expected_type is not None and not isinstance(variable, expected_type):
+        type_name = expected_type.__name__ if isinstance(expected_type, type) else " or ".join(t.__name__ for t in expected_type)
+        raise ValueError(f"{variable_path} is not an instance of {type_name}, got {type(variable).__name__}")
 
     return variable
 
@@ -83,6 +83,7 @@ def resolve_class[T](class_path: str, base_class: type[T] | None = None) -> type
     Raises:
         ImportError: If the module path is invalid or the attribute doesn't exist.
         ValueError: If the resolved object is not a class or not a subclass of base_class.
+
     """
     model_class = resolve_variable(class_path, expected_type=type)
 

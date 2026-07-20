@@ -125,10 +125,7 @@ class InfoQuestClient:
     def _prepare_crawl_request_data(self, url: str, return_format: str) -> dict[str, Any]:
         """Prepare request data with formatted parameters."""
         # Normalize return_format
-        if return_format and return_format.lower() == "html":
-            normalized_format = "HTML"
-        else:
-            normalized_format = return_format
+        normalized_format = "HTML" if return_format and return_format.lower() == "html" else return_format
 
         data = {"url": url, "format": normalized_format}
 

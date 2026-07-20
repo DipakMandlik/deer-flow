@@ -17,6 +17,7 @@ def get_subagent_config(name: str) -> SubagentConfig | None:
 
     Returns:
         SubagentConfig if found (with any config.yaml overrides applied), None otherwise.
+
     """
     config = BUILTIN_SUBAGENTS.get(name)
     if config is None:
@@ -39,6 +40,7 @@ def list_subagents() -> list[SubagentConfig]:
 
     Returns:
         List of all registered SubagentConfig instances.
+
     """
     return [get_subagent_config(name) for name in BUILTIN_SUBAGENTS]
 
@@ -48,5 +50,6 @@ def get_subagent_names() -> list[str]:
 
     Returns:
         List of subagent names.
+
     """
     return list(BUILTIN_SUBAGENTS.keys())

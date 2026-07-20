@@ -20,6 +20,7 @@ def _validate_skill_frontmatter(skill_dir: Path) -> tuple[bool, str, str | None]
 
     Returns:
         Tuple of (is_valid, message, skill_name).
+
     """
     skill_md = skill_dir / "SKILL.md"
     if not skill_md.exists():

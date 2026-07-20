@@ -119,6 +119,7 @@ def get_checkpointer() -> Checkpointer:
     Raises:
         ImportError: If the required package for the configured backend is not installed.
         ValueError: If ``connection_string`` is missing for a backend that requires it.
+
     """
     global _checkpointer, _checkpointer_ctx
 
@@ -138,11 +139,10 @@ def get_checkpointer() -> Checkpointer:
         # checkpointer config has been initialized yet. This keeps tests that
         # intentionally set the global checkpointer config isolated from any
         # ambient config.yaml on disk.
-        try:
+        from contextlib import suppress
+
+        with suppress(FileNotFoundError):
             get_app_config()
-        except FileNotFoundError:
-            # In test environments without config.yaml, this is expected.
-            pass
         config = get_checkpointer_config()
     if config is None:
         from langgraph.checkpoint.memory import InMemorySaver
@@ -191,7 +191,6 @@ def checkpointer_context() -> Iterator[Checkpointer]:
 
     Yields an ``InMemorySaver`` when no checkpointer is configured in *config.yaml*.
     """
-
     config = get_app_config()
     if config.checkpointer is None:
         from langgraph.checkpoint.memory import InMemorySaver

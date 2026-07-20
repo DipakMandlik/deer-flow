@@ -31,6 +31,7 @@ def view_image_tool(
 
     Args:
         image_path: Absolute path to the image file. Common formats supported: jpg, jpeg, png, webp.
+
     """
     # Replace virtual path with actual path
     # /mnt/user-data/* paths are mapped to thread-specific directories

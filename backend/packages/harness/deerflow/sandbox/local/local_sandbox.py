@@ -8,11 +8,11 @@ from deerflow.sandbox.sandbox import Sandbox
 
 class LocalSandbox(Sandbox):
     def __init__(self, id: str):
-        """
-        Initialize local sandbox.
+        """Initialize local sandbox.
 
         Args:
             id: Sandbox identifier
+
         """
         super().__init__(id)
 

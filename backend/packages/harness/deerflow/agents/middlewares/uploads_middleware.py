@@ -35,6 +35,7 @@ class UploadsMiddleware(AgentMiddleware[UploadsMiddlewareState]):
 
         Args:
             base_dir: Base directory for thread data. Defaults to Paths resolution.
+
         """
         super().__init__()
         self._paths = Paths(base_dir) if base_dir else get_paths()
@@ -48,6 +49,7 @@ class UploadsMiddleware(AgentMiddleware[UploadsMiddlewareState]):
 
         Returns:
             Formatted string inside <uploaded_files> tags.
+
         """
         lines = ["<uploaded_files>"]
 
@@ -92,6 +94,7 @@ class UploadsMiddleware(AgentMiddleware[UploadsMiddlewareState]):
 
         Returns:
             List of file dicts with virtual paths, or None if the field is absent or empty.
+
         """
         kwargs_files = (message.additional_kwargs or {}).get("files")
         if not isinstance(kwargs_files, list) or not kwargs_files:
@@ -134,6 +137,7 @@ class UploadsMiddleware(AgentMiddleware[UploadsMiddlewareState]):
 
         Returns:
             State updates including uploaded files list.
+
         """
         messages = list(state.get("messages", []))
         if not messages:

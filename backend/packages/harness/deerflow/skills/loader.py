@@ -6,11 +6,11 @@ from .types import Skill
 
 
 def get_skills_root_path() -> Path:
-    """
-    Get the root path of the skills directory.
+    """Get the root path of the skills directory.
 
     Returns:
         Path to the skills directory (deer-flow/skills)
+
     """
     # loader.py lives at packages/harness/deerflow/skills/loader.py — 5 parents up reaches backend/
     backend_dir = Path(__file__).resolve().parent.parent.parent.parent.parent
@@ -20,8 +20,7 @@ def get_skills_root_path() -> Path:
 
 
 def load_skills(skills_path: Path | None = None, use_config: bool = True, enabled_only: bool = False) -> list[Skill]:
-    """
-    Load all skills from the skills directory.
+    """Load all skills from the skills directory.
 
     Scans both public and custom skill directories, parsing SKILL.md files
     to extract metadata. The enabled state is determined by the skills_state_config.json file.
@@ -35,6 +34,7 @@ def load_skills(skills_path: Path | None = None, use_config: bool = True, enable
 
     Returns:
         List of Skill objects, sorted by name
+
     """
     if skills_path is None:
         if use_config:

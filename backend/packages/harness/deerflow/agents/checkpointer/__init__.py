@@ -1,3 +1,8 @@
+"""DeerFlow checkpointer module.
+
+Provides checkpointing and state persistence for agent conversations.
+"""
+
 from .async_provider import make_checkpointer
 from .provider import checkpointer_context, get_checkpointer, reset_checkpointer
 

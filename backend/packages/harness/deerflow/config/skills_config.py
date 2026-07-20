@@ -16,11 +16,11 @@ class SkillsConfig(BaseModel):
     )
 
     def get_skills_path(self) -> Path:
-        """
-        Get the resolved skills directory path.
+        """Get the resolved skills directory path.
 
         Returns:
             Path to the skills directory
+
         """
         if self.path:
             # Use configured path (can be absolute or relative)
@@ -36,8 +36,7 @@ class SkillsConfig(BaseModel):
             return get_skills_root_path()
 
     def get_skill_container_path(self, skill_name: str, category: str = "public") -> str:
-        """
-        Get the full container path for a specific skill.
+        """Get the full container path for a specific skill.
 
         Args:
             skill_name: Name of the skill (directory name)
@@ -45,5 +44,6 @@ class SkillsConfig(BaseModel):
 
         Returns:
             Full path to the skill in the container
+
         """
         return f"{self.container_path}/{category}/{skill_name}"

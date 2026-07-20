@@ -60,6 +60,7 @@ class DeferredToolRegistry:
 
         Returns:
             List of matched BaseTool objects (up to MAX_RESULTS).
+
         """
         if query.startswith("select:"):
             names = {n.strip() for n in query[7:].split(",")}
@@ -152,6 +153,7 @@ def tool_search(query: str) -> str:
 
     Returns:
         Matched tool definitions as JSON array.
+
     """
     registry = get_deferred_registry()
     if registry is None:

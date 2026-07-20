@@ -48,6 +48,7 @@ class LocalContainerBackend(SandboxBackend):
             container_prefix: Prefix for container names (e.g., "deer-flow-sandbox").
             config_mounts: Volume mount configurations from config (list of VolumeMountConfig).
             environment: Environment variables to inject into containers.
+
         """
         self._image = image
         self._base_port = base_port
@@ -69,6 +70,7 @@ class LocalContainerBackend(SandboxBackend):
 
         Returns:
             "container" for Apple Container, "docker" for Docker.
+
         """
         import platform
 
@@ -103,6 +105,7 @@ class LocalContainerBackend(SandboxBackend):
 
         Raises:
             RuntimeError: If the container fails to start.
+
         """
         container_name = f"{self._container_prefix}-{sandbox_id}"
 
@@ -181,6 +184,7 @@ class LocalContainerBackend(SandboxBackend):
 
         Returns:
             SandboxInfo if container found and healthy, None otherwise.
+
         """
         container_name = f"{self._container_prefix}-{sandbox_id}"
 
@@ -222,6 +226,7 @@ class LocalContainerBackend(SandboxBackend):
 
         Raises:
             RuntimeError: If container fails to start.
+
         """
         cmd = [self._runtime, "run"]
 
@@ -310,6 +315,7 @@ class LocalContainerBackend(SandboxBackend):
 
         Returns:
             The host port mapped to container port 8080, or None if not found.
+
         """
         try:
             result = subprocess.run(

@@ -29,6 +29,7 @@ def _normalize_presented_filepath(
     Raises:
         ValueError: If runtime metadata is missing or the path is outside the
             current thread's outputs directory.
+
     """
     if runtime.state is None:
         raise ValueError("Thread runtime state is not available")
@@ -83,6 +84,7 @@ def present_file_tool(
 
     Args:
         filepaths: List of absolute file paths to present to the user. **Only** files in `/mnt/user-data/outputs` can be presented.
+
     """
     try:
         normalized_paths = [_normalize_presented_filepath(runtime, filepath) for filepath in filepaths]

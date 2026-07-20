@@ -10,8 +10,7 @@ _SAFE_THREAD_ID_RE = re.compile(r"^[A-Za-z0-9_\-]+$")
 
 
 class Paths:
-    """
-    Centralized path configuration for DeerFlow application data.
+    """Centralized path configuration for DeerFlow application data.
 
     Directory layout (host side):
         {base_dir}/
@@ -93,8 +92,7 @@ class Paths:
         return self.agent_dir(name) / "memory.json"
 
     def thread_dir(self, thread_id: str) -> Path:
-        """
-        Host path for a thread's data: `{base_dir}/threads/{thread_id}/`
+        """Host path for a thread's data: `{base_dir}/threads/{thread_id}/`
 
         This directory contains a `user-data/` subdirectory that is mounted
         as `/mnt/user-data/` inside the sandbox.
@@ -102,38 +100,35 @@ class Paths:
         Raises:
             ValueError: If `thread_id` contains unsafe characters (path separators
                         or `..`) that could cause directory traversal.
+
         """
         if not _SAFE_THREAD_ID_RE.match(thread_id):
             raise ValueError(f"Invalid thread_id {thread_id!r}: only alphanumeric characters, hyphens, and underscores are allowed.")
         return self.base_dir / "threads" / thread_id
 
     def sandbox_work_dir(self, thread_id: str) -> Path:
-        """
-        Host path for the agent's workspace directory.
+        """Host path for the agent's workspace directory.
         Host: `{base_dir}/threads/{thread_id}/user-data/workspace/`
         Sandbox: `/mnt/user-data/workspace/`
         """
         return self.thread_dir(thread_id) / "user-data" / "workspace"
 
     def sandbox_uploads_dir(self, thread_id: str) -> Path:
-        """
-        Host path for user-uploaded files.
+        """Host path for user-uploaded files.
         Host: `{base_dir}/threads/{thread_id}/user-data/uploads/`
         Sandbox: `/mnt/user-data/uploads/`
         """
         return self.thread_dir(thread_id) / "user-data" / "uploads"
 
     def sandbox_outputs_dir(self, thread_id: str) -> Path:
-        """
-        Host path for agent-generated artifacts.
+        """Host path for agent-generated artifacts.
         Host: `{base_dir}/threads/{thread_id}/user-data/outputs/`
         Sandbox: `/mnt/user-data/outputs/`
         """
         return self.thread_dir(thread_id) / "user-data" / "outputs"
 
     def sandbox_user_data_dir(self, thread_id: str) -> Path:
-        """
-        Host path for the user-data root.
+        """Host path for the user-data root.
         Host: `{base_dir}/threads/{thread_id}/user-data/`
         Sandbox: `/mnt/user-data/`
         """
@@ -180,6 +175,7 @@ class Paths:
         Raises:
             ValueError: If the path does not start with the expected virtual
                         prefix or a path-traversal attempt is detected.
+
         """
         stripped = virtual_path.lstrip("/")
         prefix = VIRTUAL_PATH_PREFIX.lstrip("/")

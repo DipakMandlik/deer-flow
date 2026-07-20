@@ -20,6 +20,7 @@ def web_search_tool(query: str) -> str:
 
     Args:
         query: The query to search for.
+
     """
     config = get_app_config().get_tool_config("web_search")
     max_results = 5
@@ -50,6 +51,7 @@ def web_fetch_tool(url: str) -> str:
 
     Args:
         url: The URL to fetch the contents of.
+
     """
     client = _get_tavily_client()
     res = client.extract([url])

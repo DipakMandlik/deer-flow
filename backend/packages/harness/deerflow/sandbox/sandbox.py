@@ -22,6 +22,7 @@ class Sandbox(ABC):
 
         Returns:
             The standard or error output of the command.
+
         """
         pass
 
@@ -34,6 +35,7 @@ class Sandbox(ABC):
 
         Returns:
             The content of the file.
+
         """
         pass
 
@@ -47,6 +49,7 @@ class Sandbox(ABC):
 
         Returns:
             The contents of the directory.
+
         """
         pass
 
@@ -58,6 +61,7 @@ class Sandbox(ABC):
             path: The absolute path of the file to write to.
             content: The text content to write to the file.
             append: Whether to append the content to the file. If False, the file will be created or overwritten.
+
         """
         pass
 
@@ -68,5 +72,6 @@ class Sandbox(ABC):
         Args:
             path: The absolute path of the file to update.
             content: The binary content to write to the file.
+
         """
         pass

@@ -21,6 +21,7 @@ class AioSandbox(Sandbox):
             id: Unique identifier for this sandbox instance.
             base_url: URL of the sandbox API (e.g., http://localhost:8080).
             home_dir: Home directory inside the sandbox. If None, will be fetched from the sandbox.
+
         """
         super().__init__(id)
         self._base_url = base_url
@@ -47,6 +48,7 @@ class AioSandbox(Sandbox):
 
         Returns:
             The output of the command.
+
         """
         try:
             result = self._client.shell.exec_command(command=command)
@@ -64,6 +66,7 @@ class AioSandbox(Sandbox):
 
         Returns:
             The content of the file.
+
         """
         try:
             result = self._client.file.read_file(file=path)
@@ -81,6 +84,7 @@ class AioSandbox(Sandbox):
 
         Returns:
             The contents of the directory.
+
         """
         try:
             # Use shell command to list directory with depth limit
@@ -101,6 +105,7 @@ class AioSandbox(Sandbox):
             path: The absolute path of the file to write to.
             content: The text content to write to the file.
             append: Whether to append the content to the file.
+
         """
         try:
             if append:
@@ -119,6 +124,7 @@ class AioSandbox(Sandbox):
         Args:
             path: The absolute path of the file to update.
             content: The binary content to write to the file.
+
         """
         try:
             base64_content = base64.b64encode(content).decode("utf-8")

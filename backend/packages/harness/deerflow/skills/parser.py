@@ -5,8 +5,7 @@ from .types import Skill
 
 
 def parse_skill_file(skill_file: Path, category: str, relative_path: Path | None = None) -> Skill | None:
-    """
-    Parse a SKILL.md file and extract metadata.
+    """Parse a SKILL.md file and extract metadata.
 
     Args:
         skill_file: Path to the SKILL.md file
@@ -14,6 +13,7 @@ def parse_skill_file(skill_file: Path, category: str, relative_path: Path | None
 
     Returns:
         Skill object if parsing succeeds, None otherwise
+
     """
     if not skill_file.exists() or skill_file.name != "SKILL.md":
         return None

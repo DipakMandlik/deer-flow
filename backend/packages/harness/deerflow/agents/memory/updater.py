@@ -4,7 +4,7 @@ import json
 import logging
 import re
 import uuid
-from datetime import datetime
+from datetime import datetime, UTC
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +28,7 @@ def _get_memory_file_path(agent_name: str | None = None) -> Path:
 
     Returns:
         Path to the memory file.
+
     """
     if agent_name is not None:
         return get_paths().agent_memory_file(agent_name)
@@ -44,7 +45,7 @@ def _create_empty_memory() -> dict[str, Any]:
     """Create an empty memory structure."""
     return {
         "version": "1.0",
-        "lastUpdated": datetime.utcnow().isoformat() + "Z",
+        "lastUpdated": datetime.now(UTC).isoformat() + "Z",
         "user": {
             "workContext": {"summary": "", "updatedAt": ""},
             "personalContext": {"summary": "", "updatedAt": ""},
@@ -75,6 +76,7 @@ def get_memory_data(agent_name: str | None = None) -> dict[str, Any]:
 
     Returns:
         The memory data dictionary.
+
     """
     file_path = _get_memory_file_path(agent_name)
 
@@ -103,6 +105,7 @@ def reload_memory_data(agent_name: str | None = None) -> dict[str, Any]:
 
     Returns:
         The reloaded memory data dictionary.
+
     """
     file_path = _get_memory_file_path(agent_name)
     memory_data = _load_memory_from_file(agent_name)
@@ -161,6 +164,7 @@ def _load_memory_from_file(agent_name: str | None = None) -> dict[str, Any]:
 
     Returns:
         The memory data dictionary.
+
     """
     file_path = _get_memory_file_path(agent_name)
 
@@ -231,6 +235,7 @@ def _save_memory_to_file(memory_data: dict[str, Any], agent_name: str | None = N
 
     Returns:
         True if successful, False otherwise.
+
     """
     file_path = _get_memory_file_path(agent_name)
 
@@ -239,7 +244,7 @@ def _save_memory_to_file(memory_data: dict[str, Any], agent_name: str | None = N
         file_path.parent.mkdir(parents=True, exist_ok=True)
 
         # Update lastUpdated timestamp
-        memory_data["lastUpdated"] = datetime.utcnow().isoformat() + "Z"
+        memory_data["lastUpdated"] = datetime.now(UTC).isoformat() + "Z"
 
         # Write atomically using temp file
         temp_path = file_path.with_suffix(".tmp")
@@ -272,6 +277,7 @@ class MemoryUpdater:
 
         Args:
             model_name: Optional model name to use. If None, uses config or default.
+
         """
         self._model_name = model_name
 
@@ -291,6 +297,7 @@ class MemoryUpdater:
 
         Returns:
             True if update was successful, False otherwise.
+
         """
         config = get_memory_config()
         if not config.enabled:
@@ -362,9 +369,10 @@ class MemoryUpdater:
 
         Returns:
             Updated memory data.
+
         """
         config = get_memory_config()
-        now = datetime.utcnow().isoformat() + "Z"
+        now = datetime.now(UTC).isoformat() + "Z"
 
         # Update user sections
         user_updates = update_data.get("user", {})
@@ -392,14 +400,7 @@ class MemoryUpdater:
             current_memory["facts"] = [f for f in current_memory.get("facts", []) if f.get("id") not in facts_to_remove]
 
         # Add new facts
-        existing_fact_keys = {
-            fact_key
-            for fact_key in (
-                _fact_content_key(fact.get("content"))
-                for fact in current_memory.get("facts", [])
-            )
-            if fact_key is not None
-        }
+        existing_fact_keys = {fact_key for fact_key in (_fact_content_key(fact.get("content")) for fact in current_memory.get("facts", [])) if fact_key is not None}
         new_facts = update_data.get("newFacts", [])
         for fact in new_facts:
             confidence = fact.get("confidence", 0.5)
@@ -444,6 +445,7 @@ def update_memory_from_conversation(messages: list[Any], thread_id: str | None =
 
     Returns:
         True if successful, False otherwise.
+
     """
     updater = MemoryUpdater()
     return updater.update_memory(messages, thread_id, agent_name)

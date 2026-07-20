@@ -96,7 +96,6 @@ async def make_checkpointer() -> AsyncIterator[Checkpointer]:
 
     Yields an ``InMemorySaver`` when no checkpointer is configured in *config.yaml*.
     """
-
     config = get_app_config()
 
     if config.checkpointer is None:

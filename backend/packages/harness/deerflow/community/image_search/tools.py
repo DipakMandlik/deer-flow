@@ -1,5 +1,4 @@
-"""
-Image Search Tool - Search images using DuckDuckGo for reference in image generation.
+"""Image Search Tool - Search images using DuckDuckGo for reference in image generation.
 """
 
 import json
@@ -23,8 +22,7 @@ def _search_images(
     layout: str | None = None,
     license_image: str | None = None,
 ) -> list[dict]:
-    """
-    Execute image search using DuckDuckGo.
+    """Execute image search using DuckDuckGo.
 
     Args:
         query: Search keywords
@@ -39,6 +37,7 @@ def _search_images(
 
     Returns:
         List of search results
+
     """
     try:
         from ddgs import DDGS
@@ -98,6 +97,7 @@ def image_search_tool(
         size: Image size filter. Options: "Small", "Medium", "Large", "Wallpaper". Use "Large" for reference images.
         type_image: Image type filter. Options: "photo", "clipart", "gif", "transparent", "line". Use "photo" for realistic references.
         layout: Layout filter. Options: "Square", "Tall", "Wide". Choose based on your generation needs.
+
     """
     config = get_app_config().get_tool_config("image_search")
 

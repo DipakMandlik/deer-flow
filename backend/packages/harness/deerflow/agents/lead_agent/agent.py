@@ -45,23 +45,13 @@ def _create_summarization_middleware() -> SummarizationMiddleware | None:
         return None
 
     # Prepare trigger parameter
-    trigger = None
-    if config.trigger is not None:
-        if isinstance(config.trigger, list):
-            trigger = [t.to_tuple() for t in config.trigger]
-        else:
-            trigger = config.trigger.to_tuple()
+    trigger = [t.to_tuple() for t in config.trigger] if isinstance(config.trigger, list) else config.trigger.to_tuple() if config.trigger is not None else None
 
     # Prepare keep parameter
     keep = config.keep.to_tuple()
 
     # Prepare model parameter
-    if config.model_name:
-        model = config.model_name
-    else:
-        # Use a lightweight model for summarization to save costs
-        # Falls back to default model if not explicitly specified
-        model = create_chat_model(thinking_enabled=False)
+    model = config.model_name or create_chat_model(thinking_enabled=False)
 
     # Prepare kwargs
     kwargs = {
@@ -87,6 +77,7 @@ def _create_todo_list_middleware(is_plan_mode: bool) -> TodoMiddleware | None:
 
     Returns:
         TodoMiddleware instance if plan mode is enabled, None otherwise.
+
     """
     if not is_plan_mode:
         return None
@@ -213,6 +204,7 @@ def _build_middlewares(config: RunnableConfig, model_name: str | None, agent_nam
 
     Returns:
         List of middleware instances.
+
     """
     middlewares = build_lead_runtime_middlewares(lazy_init=True)
 
@@ -243,6 +235,7 @@ def _build_middlewares(config: RunnableConfig, model_name: str | None, agent_nam
     # Add DeferredToolFilterMiddleware to hide deferred tool schemas from model binding
     if app_config.tool_search.enabled:
         from deerflow.agents.middlewares.deferred_tool_filter_middleware import DeferredToolFilterMiddleware
+
         middlewares.append(DeferredToolFilterMiddleware())
 
     # Add SubagentLimitMiddleware to truncate excess parallel task calls

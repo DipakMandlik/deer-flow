@@ -63,15 +63,11 @@ IGNORE_PATTERNS = [
 
 def _should_ignore(name: str) -> bool:
     """Check if a file/directory name matches any ignore pattern."""
-    for pattern in IGNORE_PATTERNS:
-        if fnmatch.fnmatch(name, pattern):
-            return True
-    return False
+    return any(fnmatch.fnmatch(name, pattern) for pattern in IGNORE_PATTERNS)
 
 
 def list_dir(path: str, max_depth: int = 2) -> list[str]:
-    """
-    List files and directories up to max_depth levels deep.
+    """List files and directories up to max_depth levels deep.
 
     Args:
         path: The root directory path to list.
@@ -81,6 +77,7 @@ def list_dir(path: str, max_depth: int = 2) -> list[str]:
     Returns:
         A list of absolute paths for files and directories,
         excluding items matching IGNORE_PATTERNS.
+
     """
     result: list[str] = []
     root_path = Path(path).resolve()

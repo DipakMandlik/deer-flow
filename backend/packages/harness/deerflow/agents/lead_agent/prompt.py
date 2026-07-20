@@ -12,6 +12,7 @@ def _build_subagent_section(max_concurrent: int) -> str:
 
     Returns:
         Formatted subagent section string.
+
     """
     n = max_concurrent
     return f"""<subagent_system>
@@ -343,6 +344,7 @@ def _get_memory_context(agent_name: str | None = None) -> str:
 
     Returns:
         Formatted memory context string wrapped in XML tags, or empty string if disabled.
+
     """
     try:
         from deerflow.agents.memory import format_memory_for_injection, get_memory_data
